@@ -1,11 +1,17 @@
 {
   "name": "plataforma-estudos-python",
+  "version": "0.1.0",
+  "description": "Plataforma pessoal para praticar Python no navegador.",
   "private": true,
   "type": "module",
+  "engines": {
+    "node": "24.15.x"
+  },
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
+    "lint": "biome lint --skip=complexity/useOptionalChain --skip=correctness/useExhaustiveDependencies --skip=suspicious/noArrayIndexKey --skip=a11y/useAriaPropsSupportedByRole src vite.config.ts",
     "test": "vitest run",
     "test:progress": "vitest run src/progress/progressLogic.test.ts src/progress/localStorageProgressStorage.test.ts",
     "test:runner": "vitest run src/python/outputComparison.test.ts src/python/friendlyErrors.test.ts",
@@ -13,6 +19,7 @@
     "typecheck": "tsc --noEmit"
   },
   "devDependencies": {
+    "@biomejs/biome": "^2.6.10",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.3.1",

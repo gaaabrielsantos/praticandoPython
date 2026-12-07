@@ -1,12 +1,14 @@
 import { lazy, Suspense, useEffect } from "react";
-import { BrowserRouter, Link, Route, Routes } from "react-router-dom";
+import { BrowserRouter, Link, Navigate, Route, Routes } from "react-router-dom";
 import { initializePythonRunner } from "./python/pythonRunner";
 
-const RunnerPage = lazy(() =>
-  import("./dev/RunnerPage").then((module) => ({
-    default: module.RunnerPage,
-  })),
-);
+const RunnerPage = import.meta.env.DEV
+  ? lazy(() =>
+      import("./dev/RunnerPage").then((module) => ({
+        default: module.RunnerPage,
+      })),
+    )
+  : null;
 const ExercisePage = lazy(() =>
   import("./pages/ExercisePage").then((module) => ({
     default: module.ExercisePage,
@@ -56,10 +58,10 @@ export function App() {
             path="/praticar/:materiaId/:dificuldade"
             element={<PracticeRoute />}
           />
-          {import.meta.env.DEV && (
+          {RunnerPage && (
             <Route path="/dev/runner" element={<RunnerPage />} />
           )}
-          <Route path="*" element={<HomeRoute />} />
+          <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </Suspense>
     </BrowserRouter>
