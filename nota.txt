@@ -1,0 +1,181 @@
+1. Fluxo geral do app
+                    ┌─────────────────┐
+                    │     INÍCIO      │
+                    └────────┬────────┘
+                             ▼
+                  ┌─────────────────────┐
+                  │  Tela inicial /     │
+                  │  Dashboard          │
+                  │  (progresso geral)  │
+                  └──────────┬──────────┘
+                             ▼
+                  ┌─────────────────────┐
+                  │  Escolher MATÉRIA   │
+                  └──────────┬──────────┘
+                             ▼
+                  ┌─────────────────────┐
+                  │  Escolher           │
+                  │  DIFICULDADE        │
+                  │  [Fácil|Médio|Difícil]
+                  └──────────┬──────────┘
+                             ▼
+                  ┌─────────────────────┐
+                  │  Sistema seleciona  │◄──────────────────┐
+                  │  exercício          │                   │
+                  │  (ainda não feito / │                   │
+                  │  com erro anterior) │                   │
+                  └──────────┬──────────┘                   │
+                             ▼                              │
+                  ┌─────────────────────┐                   │
+                  │  Exibe enunciado    │                   │
+                  │  + editor de código │                   │
+                  │  (+ dica opcional)  │                   │
+                  └──────────┬──────────┘                   │
+                             ▼                              │
+                  ┌─────────────────────┐                   │
+                  │  Usuário escreve    │                   │
+                  │  e clica "Executar" │                   │
+                  └──────────┬──────────┘                   │
+                             ▼                              │
+                  ┌─────────────────────┐                   │
+                  │  Roda o código +    │                   │
+                  │  testes automáticos │                   │
+                  └──────────┬──────────┘                   │
+                             ▼                              │
+                       ◇───────────◇                        │
+                      ◇ Passou em   ◇── NÃO ──┐             │
+                       ◇ todos os  ◇          ▼             │
+                        ◇ testes? ◇   ┌───────────────┐     │
+                          ◇───────◇   │ Mostra erro / │     │
+                              │       │ diferença     │     │
+                             SIM      │ esperado×obtido│    │
+                              │       └───────┬───────┘     │
+                              ▼               ▼             │
+                  ┌─────────────────┐   ◇─────────────◇     │
+                  │ Feedback ✔      │  ◇ Tentativas < 3? ◇─SIM─► volta ao editor
+                  │ +XP / pontos    │   ◇─────────────◇
+                  │ Salva progresso │          │ NÃO
+                  └────────┬────────┘          ▼
+                           │           ┌─────────────────┐
+                           │           │ Oferece: dica / │
+                           │           │ ver solução /   │
+                           │           │ pular           │
+                           │           └────────┬────────┘
+                           │                    │
+                           │      (marca p/ revisão futura)
+                           ▼                    ▼
+                  ┌──────────────────────────────────┐
+                  │  Avaliar nível (regra de         │
+                  │  progressão, ver seção 3)        │
+                  └────────────────┬─────────────────┘
+                                   ▼
+                          ◇─────────────────◇
+                         ◇ Continuar na      ◇── SIM ──► (volta a "seleciona exercício")
+                          ◇ matéria?        ◇
+                           ◇───────────────◇
+                                   │ NÃO
+                                   ▼
+                       ┌────────────────────┐
+                       │ Resumo da sessão   │
+                       │ → Dashboard        │
+                       └─────────┬──────────┘
+                                 ▼
+                              ┌─────┐
+                              │ FIM │
+                              └─────┘
+2. Matérias (módulos) e conteúdo por dificuldade
+MATÉRIAS
+│
+├── 1. Fundamentos (variáveis, input/print, f-strings, operadores)
+│     ├── Fácil:   média de 2 notas, tabuada, soma simples
+│     ├── Médio:   formatação com :.2f, conversão de tipos, cálculos em cadeia
+│     └── Difícil: mini-calculadora com validação de entrada
+│
+├── 2. Condicionais (if / elif / else)
+│     ├── Fácil:   par ou ímpar, maior de dois números
+│     ├── Médio:   aprovado/reprovado, faixas de idade
+│     └── Difícil: validação de data (meses, ano bissexto)
+│
+├── 3. Laços (for / while)
+│     ├── Fácil:   contar 1–10, soma de 1 a 100
+│     ├── Médio:   fatorial, número primo, while com validação de nota
+│     └── Difícil: crescimento de colônias, distribuição de idades com sentinela
+│
+├── 4. Listas
+│     ├── Fácil:   percorrer, índice, len, append
+│     ├── Médio:   fatiamento, inverter lista, filtrar múltiplos
+│     └── Difícil: crescimento % entre amostras, separar IDs, lista de primos
+│
+├── 5. Dicionários
+│     ├── Fácil:   criar, acessar, alterar chave
+│     ├── Médio:   keys/values/items, produto mais vendido (max com key)
+│     └── Difícil: abono salarial, dicionário de listas (médias por setor)
+│
+├── 6. Funções
+│     ├── Fácil:   def sem parâmetro, def com return
+│     ├── Médio:   retornar várias variáveis (boletim), tipagem (-> list)
+│     └── Difícil: escopo de variáveis, orçamento de viagem com várias funções
+│
+├── 7. Lambda, map e filter
+│     ├── Fácil:   lambda simples (x + 0.5)
+│     ├── Médio:   map em lista, média ponderada
+│     └── Difícil: map com 2 listas, filter + split em frases
+│
+├── 8. Funções built-in (sum, len, max, min, round, sorted...)
+│     ├── Fácil:   sum / len / max / min
+│     ├── Médio:   combinar com dicionários e key=
+│     └── Difícil: resolver um problema usando só built-ins
+│
+└── 9. Bibliotecas (random, math, numpy, matplotlib)
+      ├── Fácil:   randrange, math.sqrt
+      ├── Médio:   choices/sample, pow, raiz inteira
+      └── Difícil: gráfico de barras com dados gerados + cálculo de orçamento (π)
+3. Regra de progressão (o "inteligente" do app)
+Por matéria + dificuldade, guardar: acertos, erros, tentativas, tempo
+
+            ┌─────────────────────────────┐
+            │ Últimos 5 exercícios        │
+            └──────────────┬──────────────┘
+                           ▼
+             ◇────────────────────────◇
+            ◇ ≥ 80% de acerto sem dica? ◇── SIM ──► sugere subir
+             ◇────────────────────────◇             (Fácil→Médio→Difícil)
+                           │ NÃO
+                           ▼
+             ◇────────────────────────◇
+            ◇ ≤ 40% de acerto?         ◇── SIM ──► sugere descer
+             ◇────────────────────────◇             ou revisar a teoria
+                           │ NÃO
+                           ▼
+                  mantém o nível atual
+
+Matéria desbloqueia a próxima quando concluir 70% do nível Médio.
+Exercícios errados/pulados voltam na fila de REVISÃO (repetição espaçada).
+4. Estrutura de cada exercício (modelo de dados)
+EXERCÍCIO
+├── id
+├── matéria
+├── dificuldade (fácil | médio | difícil)
+├── enunciado
+├── código inicial (template)
+├── testes (entrada → saída esperada)
+├── dicas (1, 2, 3 — progressivas)
+├── solução comentada
+└── conceitos relacionados (ex.: "for", "range", "lista")
+
+PROGRESSO DO USUÁRIO
+├── exercício_id
+├── status (novo | acertou | errou | pulado | revisar)
+├── tentativas
+└── data da última tentativa
+5. Telas principais
+[Dashboard] ──► [Lista de matérias] ──► [Escolha de dificuldade]
+     │                                           │
+     │                                           ▼
+     │                                  [Tela do exercício]
+     │                                  ├─ enunciado
+     │                                  ├─ editor de código
+     │                                  ├─ saída / testes
+     │                                  └─ dica | solução | próximo
+     ▼
+[Revisão] · [Histórico] · [Estatísticas por matéria]

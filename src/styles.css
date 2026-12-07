@@ -1,0 +1,425 @@
+:root {
+  font-family: system-ui, sans-serif;
+  color: #1d2733;
+  background: #f6f8fa;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+}
+
+.runner {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 1.5rem;
+}
+
+.field {
+  display: grid;
+  gap: 0.5rem;
+  margin: 1rem 0;
+  font-weight: 600;
+}
+
+select,
+textarea,
+button {
+  font: inherit;
+}
+
+select,
+textarea {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 0.6rem;
+}
+
+textarea {
+  font-family: ui-monospace, monospace;
+  resize: vertical;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+button {
+  padding: 0.6rem 0.9rem;
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+.test-result {
+  margin: 1rem 0;
+  padding: 0.75rem;
+  border: 1px solid #c9d2dc;
+  border-radius: 0.4rem;
+  background: white;
+}
+
+.test-result pre {
+  overflow: auto;
+  white-space: pre-wrap;
+}
+
+button:focus-visible,
+a:focus-visible,
+summary:focus-visible,
+.cm-content:focus-visible {
+  outline: 3px solid #1769aa;
+  outline-offset: 3px;
+}
+
+.route-message {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 2rem 1.25rem;
+}
+
+.route-message a {
+  display: inline-block;
+  margin-top: 0.5rem;
+}
+
+.exercise-page {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 1.5rem;
+}
+
+.exercise-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  grid-template-areas:
+    "prompt editor"
+    "hints actions"
+    "solution results";
+  align-items: start;
+  gap: 1.25rem;
+}
+
+.exercise-prompt {
+  grid-area: prompt;
+}
+
+.editor-panel {
+  grid-area: editor;
+  min-width: 0;
+}
+
+.action-panel {
+  grid-area: actions;
+}
+
+.results-panel {
+  grid-area: results;
+  min-width: 0;
+}
+
+.hints-panel {
+  grid-area: hints;
+}
+
+.solution-panel {
+  grid-area: solution;
+  min-width: 0;
+}
+
+.exercise-prompt,
+.editor-panel,
+.action-panel,
+.results-panel,
+.hints-panel,
+.solution-panel {
+  padding: 1rem;
+  border: 1px solid #d5dde5;
+  border-radius: 0.7rem;
+  background: #fff;
+}
+
+.exercise-header h1 {
+  margin: 0.3rem 0 0.8rem;
+}
+
+.eyebrow,
+.shortcut-hint,
+.keyboard-hint {
+  color: #536273;
+  font-size: 0.9rem;
+}
+
+.eyebrow {
+  margin: 0;
+}
+
+.badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.badge {
+  display: inline-block;
+  padding: 0.25rem 0.65rem;
+  border-radius: 999px;
+  background: #e8eef5;
+  font-size: 0.9rem;
+}
+
+.exercise-description,
+.concepts {
+  margin-top: 1.5rem;
+}
+
+.exercise-description h2,
+.concepts h2,
+.panel-heading h2,
+.results-panel h2,
+.hints-panel h2,
+.solution-panel h2 {
+  margin-top: 0;
+  font-size: 1.2rem;
+}
+
+.concepts ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem 1.4rem;
+  padding-left: 1.25rem;
+}
+
+.panel-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.panel-heading h2 {
+  margin-bottom: 0.75rem;
+}
+
+.code-editor .cm-editor {
+  border: 1px solid #c9d2dc;
+  border-radius: 0.35rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 1rem;
+}
+
+.code-editor .cm-scroller {
+  overflow: auto;
+}
+
+.exercise-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  margin-top: 0.75rem;
+}
+
+.exercise-actions button,
+.action-panel button,
+.hints-panel button,
+.solution-panel button,
+.success-banner button {
+  min-height: 44px;
+  padding: 0.65rem 0.9rem;
+}
+
+.primary-button,
+.success-banner button {
+  border: 1px solid #145c91;
+  border-radius: 0.35rem;
+  background: #1769aa;
+  color: #fff;
+  font-weight: 700;
+}
+
+.runner-status {
+  color: #3c4d5e;
+}
+
+.keyboard-hint {
+  margin-bottom: 0;
+}
+
+.result-summary {
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.test-result {
+  margin: 0.75rem 0;
+  padding: 0.75rem;
+}
+
+.test-result summary {
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.test-passed summary {
+  color: #205b37;
+}
+
+.test-failed summary {
+  color: #8d2929;
+}
+
+.test-result-content {
+  padding-top: 0.5rem;
+}
+
+.output-difference {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.output-difference h4 {
+  margin: 0.5rem 0;
+}
+
+.output-difference pre,
+.error-banner pre,
+.solution-content > p {
+  box-sizing: border-box;
+  max-width: 100%;
+  margin: 0;
+  padding: 0.65rem;
+  overflow: auto;
+  border-radius: 0.3rem;
+  background: #f0f3f6;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.error-banner {
+  padding: 0.75rem;
+  border-left: 4px solid #b33a3a;
+  background: #fff1f1;
+}
+
+.error-banner p {
+  margin-top: 0;
+}
+
+.error-banner details {
+  margin-top: 0.5rem;
+}
+
+.error-banner pre {
+  margin-top: 0.5rem;
+}
+
+.success-banner {
+  margin-top: 1rem;
+  padding: 0.85rem;
+  border: 1px solid #73a782;
+  border-radius: 0.4rem;
+  background: #eff8f1;
+}
+
+.success-banner p {
+  margin-top: 0;
+}
+
+.hint-item {
+  padding: 0.6rem;
+  border-left: 3px solid #7899b8;
+  background: #f3f7fa;
+}
+
+.encouraged-panel {
+  border-color: #b17a24;
+  box-shadow: 0 0 0 2px rgb(177 122 36 / 16%);
+}
+
+.encouraged-action {
+  outline: 2px solid #b17a24;
+  outline-offset: 2px;
+}
+
+.solution-content {
+  display: grid;
+  gap: 0.75rem;
+  margin-top: 0.75rem;
+}
+
+.storage-warning {
+  max-width: 1440px;
+  margin: 0.75rem auto;
+  padding: 0.65rem 1rem;
+  border-left: 3px solid #b17a24;
+  background: #fff8e9;
+  color: #5b431e;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  clip-path: inset(50%);
+  border: 0;
+}
+
+@media (max-width: 768px) {
+  .exercise-page {
+    padding: 0.75rem;
+  }
+
+  .exercise-layout {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "prompt"
+      "editor"
+      "actions"
+      "results"
+      "hints"
+      "solution";
+    gap: 0.75rem;
+  }
+
+  .exercise-prompt,
+  .editor-panel,
+  .action-panel,
+  .results-panel,
+  .hints-panel,
+  .solution-panel {
+    padding: 0.85rem;
+  }
+
+  .exercise-actions {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .exercise-actions button {
+    width: 100%;
+  }
+}
+
+@media (max-width: 520px) {
+  .output-difference {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .panel-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
